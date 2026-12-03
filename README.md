@@ -1,6 +1,8 @@
-# WanGP on Kaggle - Universal Video Generation
+# WanGP on Kaggle — original notebook
 
-Run powerful video generation models on Kaggle's free Tesla T4 GPU (15GB VRAM) using WanGP's optimized interface!
+This is my first notebook for running [upstream WanGP](https://github.com/deepbeepmeep/Wan2GP) on a Kaggle T4. It keeps the earlier package and symlink troubleshooting I went through to get the interface running.
+
+For the shorter setup, start with [Wangp-new-kaggle](https://github.com/kayas881/Wangp-new-kaggle). The notes, screenshots, and model suggestions here describe the original setup. Current provider availability and upstream compatibility need a fresh check.
 
 ## 📸 Screenshots
 
