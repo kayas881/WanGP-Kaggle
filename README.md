@@ -7,7 +7,7 @@ This notebook runs [WanGP](https://github.com/deepbeepmeep/WanGP) on Kaggle's fr
 ![WanGP 24.01, the way the notebook opens it](images/wangp.webp)
 
 > [!NOTE]
-> Rewritten on 25 December 2026 for WanGP 24.01. Installing it, opening the page, switching models and checking a job list were tested on a computer without a GPU. The public link and the models themselves couldn't be tried there, so **this version hasn't made a video on Kaggle yet**. If you run it, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell, whether it worked or not.
+> Rewritten on 25 December 2026 for WanGP 24.01. Installing it, opening the page, switching models and checking a job list were tested on a computer without a GPU. The public link and the models themselves couldn't be tried there, so **this version hasn't made a video on Kaggle yet**. If you run it, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the line "Fast attention" and the messages from the last cell, whether it worked or not.
 
 ## Start
 
