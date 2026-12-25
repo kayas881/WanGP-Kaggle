@@ -7,7 +7,7 @@ This notebook runs [WanGP](https://github.com/deepbeepmeep/WanGP) on Kaggle's fr
 ![WanGP 24.01, the way the notebook opens it](images/wangp.webp)
 
 > [!NOTE]
-> Rewritten on 25 December 2026 for WanGP 24.01. Installing it, opening the page, switching models and checking a job list were tested on a computer without a GPU. The public link and the models themselves couldn't be tried there, so **this version hasn't made a video on Kaggle yet**. If you run it, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the line "Fast attention" and the messages from the last cell, whether it worked or not.
+> Rewritten on 25 December 2026 for WanGP 24.01, and run on Kaggle's T4 the same day. Using the `JOBS` setting, it made a picture (Z-Image Turbo) and two videos with sound (Kandinsky 6 Lite): [results and times](#how-long-it-takes). **The public link and the other models haven't been tried on Kaggle yet.** If something doesn't work, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell.
 
 ## Start
 
@@ -48,25 +48,40 @@ JOBS = [
 ]
 ```
 
-A job can hold any of WanGP's settings. To see their names, use *Export Settings to File* on its page. You can also fill WanGP's queue, save it with *Save Queue*, attach the file to the notebook with *Add Input*, and set `JOBS` to its path. The *Input* panel shows the path to copy.
+A job can hold any of WanGP's settings. With `"video_length": 49`, for example, a video lasts 2 seconds instead of 5. To see the names of all settings, use *Export Settings to File* on its page. You can also fill WanGP's queue, save it with *Save Queue*, attach the file to the notebook with *Add Input*, and set `JOBS` to its path. The *Input* panel shows the path to copy.
 
 ## How long it takes
 
-This version hasn't been timed yet. With the first version of this notebook, one clip from the 14B model of Wan 2.2 took [11 minutes 40 seconds](https://github.com/kayas881/WanGP-Kaggle/blob/72a20785b3c542d98a966c8242b6a6ba4542ffb3/images/wan.jpeg) at 832×480 and 4 steps. Kandinsky 6 Lite (3B) and Wan 2.2 5B are much smaller models.
+Measured on Kaggle on 25 December 2026:
+
+| | Time |
+|---|---|
+| Installing WanGP | 1 min 49 s |
+| `z_image`: a 1024×1024 picture | 2 min, including the 11 GB download |
+| `k6_lite_distill`: a 2-second video, 832×480 | 5 min, including the 17 GB download |
+| `k6_lite_distill`: a 5-second video, 832×480 | 8 min, with the model already downloaded |
+
+![A red panda reading a newspaper in a cafe, and four frames of a street musician playing the violin](images/kaggle-results.webp)
+
+*The picture, and four moments from the 5-second video.*
+
+The 5-second video used only about 3 GB of the T4's memory, so there's room for longer or larger ones. Time is the limit: its steps took three times as long as those of the 2-second video.
+
+For comparison, one clip from the 14B model of Wan 2.2 took [11 minutes 40 seconds](https://github.com/kayas881/WanGP-Kaggle/blob/72a20785b3c542d98a966c8242b6a6ba4542ffb3/images/wan.jpeg) with the first version of this notebook, at 832×480 and 4 steps.
 
 WanGP uses only one of the two T4s.
 
 ## Kaggle's limits
 
 - **GPU hours:** [30 a week](https://www.kaggle.com/docs/efficient-gpu-usage), sometimes more, and [up to 12 at a time](https://www.kaggle.com/docs/notebooks). An open session uses them up even when nothing is being made, so stop it when you're done.
-- **Memory:** 15 GB on each GPU and 29 GB of RAM.
+- **Memory:** 15 GB on each GPU and 30 GB of RAM.
 - **Disk:** results can take up 20 GB. The models go to a temporary disk with more room, which is emptied after every session, so the next session downloads them again.
 - **Rules:** Kaggle's [acceptable use policy](https://www.kaggle.com/aup) counts activity unrelated to data science and machine learning as abuse of its resources. It doesn't say whether a web page behind a link is fine. `JOBS` works without one.
 
 ## If something goes wrong
 
 - **Black or noisy results, or errors about Triton or Sage:** tick *Advanced Mode*, open *Configs*, and set *Override Attention Mode* to *sdpa*. It's slower, but needs neither of them.
-- **The session restarts, or WanGP stops with code -9:** the 29 GB of RAM ran out. Choose a smaller model. For MiniMax H3 there are also smaller versions of the part that reads the prompt, under *Text Encoder* in *Configs*. The notebook already picks a 15 GB one instead of the usual 27 GB.
+- **The session restarts, or WanGP stops with code -9:** the 30 GB of RAM ran out. Choose a smaller model. For MiniMax H3 there are also smaller versions of the part that reads the prompt, under *Text Encoder* in *Configs*. The notebook already picks a 15 GB one instead of the usual 27 GB.
 - **The link stopped working:** stop the last cell and run it again for a new one. Your files stay.
 - **A model asks you to accept its licence:** accept it on the model's Hugging Face page, make an access token there, and save it in Kaggle under *Add-ons > Secrets* with the name `HF_TOKEN`.
 
