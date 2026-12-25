@@ -1,188 +1,77 @@
-# WanGP on Kaggle — original notebook
+# WanGP on Kaggle
 
-This is my first notebook for running [upstream WanGP](https://github.com/deepbeepmeep/Wan2GP) on a Kaggle T4. It keeps the earlier package and symlink troubleshooting I went through to get the interface running.
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/kayas881/WanGP-Kaggle/blob/main/wangpp.ipynb)
 
-For the shorter setup, start with [Wangp-new-kaggle](https://github.com/kayas881/Wangp-new-kaggle). The notes, screenshots, and model suggestions here describe the original setup. Current provider availability and upstream compatibility need a fresh check.
+This notebook runs [WanGP](https://github.com/deepbeepmeep/WanGP) on Kaggle's free T4 GPU. WanGP is a web page for making videos, pictures, speech and music with open models, built for graphics cards with little memory. The notebook installs it with settings that suit the T4 and gives you a link with a password.
 
-## 📸 Screenshots
+![WanGP 24.01, the way the notebook opens it](images/wangp.webp)
 
-### WanGP Interface
-![WanGP Interface](images/wan.jpeg)
+> [!NOTE]
+> Rewritten on 25 December 2026 for WanGP 24.01. Installing it, opening the page, switching models and checking a job list were tested on a computer without a GPU. The public link and the models themselves couldn't be tried there, so **this version hasn't made a video on Kaggle yet**. If you run it, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell, whether it worked or not.
 
-![Models](images/wan_models.jpeg)
+## Start
 
-![Models](images/wan2.jpeg)
+1. Open the notebook with the badge above.
+2. Under *Session options* on the right, set Accelerator to **GPU T4 x2** and turn Internet **on**. Kaggle asks for a verified phone number first.
+3. Choose **Run All**. When the installation is done, a link and a password appear under the last cell.
+4. Open the link, write a prompt and press **Generate**. The first use of a model downloads it, so the first result takes longest.
 
-### Kaggle
-![kaggle](images/kaggle.jpeg)
+Results are saved in `/kaggle/working/outputs`. Download them before you stop the session, because Kaggle then empties its disk. To keep them for the next session instead, set *Persistence* to *Files only* in the same panel.
 
-![kaggle](images/kaggle2.jpeg)
+## Models that suit a T4
 
-## 🚀 Quick Start
+`START_MODEL` in the first cell decides what WanGP opens with. The menus at the top of its page switch to any other model.
 
-1. Upload the notebook to Kaggle
-2. Enable GPU: **Settings → Accelerator → GPU T4 x2**
-3. Enable Internet: **Settings → Internet → On**
-4. Run cells 1-5 to install dependencies
-5. **Important**: After installation completes, restart the kernel:
-   - Click the **▶ Run** button at the top
-   - Select **"Restart and Clear Cell Outputs"**
-6. Run the final cell to start WanGP
-7. Access the Gradio URL (printed in output)
+| `START_MODEL` | What it makes | Download | Licence |
+|---|---|---|---|
+| `k6_lite_distill` | Kandinsky 6 Lite: 5-second videos with sound, 832×480, 10 steps | 17 GB | MIT |
+| `ti2v_2_2_fastwan` | Wan 2.2 5B with FastWan: 5-second videos, 1280×704, 3 steps | 15 GB | Apache 2.0 |
+| `minimax_h3_fl2va_pruned_pi_dwd_4step` | MiniMax H3: videos with sound, 832×480, 4 steps | 42 GB | [its own](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) |
+| `z_image` | Z-Image Turbo: pictures, 8 steps | 11 GB | Apache 2.0 |
+| `flux2_klein_4b` | FLUX.2 Klein 4B: makes and edits pictures, 4 steps | 9 GB | Apache 2.0 |
 
-## ⚠️ Important: Kernel Restart Required
+The three video models can also start from a picture. Any other name from WanGP's [`defaults`](https://github.com/deepbeepmeep/WanGP/tree/main/defaults) folder works as well.
 
-After running cells 1-5 (dependency installation), you **must** restart the kernel before running the WanGP interface. This prevents import errors and ensures all packages load correctly.
+Two licences to know about:
 
-**How to restart:**
-1. Click **▶ Run** button in the top toolbar
-2. Select **"Restart and Clear Cell Outputs"**
-3. Run the final cell again to launch WanGP
+- **MiniMax H3** may not be used in the EU, the UK, South Korea or the USA, and neither may the videos it makes. Kaggle's servers could be in one of those places too. Anything you post in public has to say that it's machine-generated.
+- **Qwen-Image 2.1**, which is also in WanGP's menus, is [for non-commercial use only](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE).
 
-## 🎬 Supported Video Models
+## Let it work in the background
 
-WanGP supports multiple state-of-the-art video generation models:
+Put jobs into `JOBS` in the first cell, and the notebook makes them one after the other, shows the results and stops. It doesn't open a link, so *Save & Run All* works too: Kaggle does the work while your browser is closed, and keeps the results with the saved version.
 
-### Available Models
-- **Wan 2.2** - Latest Wan model with improved quality
-- **Wan 2.1** - Previous generation Wan model
-- **LTX Video** - Fast and efficient video generation
-- **Hunyuan Video** - High-quality video model
-- **Hunyuan Video 1.5** - Enhanced version
-- **Flux 1** - Image-to-video capabilities
-- **Flux 2** - Improved Flux model
-- **Qwen** - Multilingual video generation
-- **Z-Image** - Specialized image processing
-- **Kandinsky 5** - Artistic style video
-- **TTS** - Text-to-speech integration
-- **CogVideoX** - Advanced video understanding
-- **Ovi 10B** - Lightweight video model
+```python
+JOBS = [
+    {"model_type": "k6_lite_distill", "prompt": "A baker opens her shop at dawn, warm light, birdsong"},
+    {"model_type": "z_image", "prompt": "A lighthouse on a cliff at dusk", "resolution": "1024x1024"},
+]
+```
 
-And many more! Check the model dropdown in the WanGP interface for the complete list.
+A job can hold any of WanGP's settings. To see their names, use *Export Settings to File* on its page. You can also fill WanGP's queue, save it with *Save Queue*, attach the file to the notebook with *Add Input*, and set `JOBS` to its path. The *Input* panel shows the path to copy.
 
-## 🎯 Using Different Models
+## How long it takes
 
-### Switching Models
-1. Open WanGP in your browser using the Gradio link
-2. Click the model dropdown (top-left, default is "Wan2.2")
-3. Select any model from the list
-4. Choose the task type (Text2video, Image2video, Animate, etc.)
-5. Configure settings and generate!
+This version hasn't been timed yet. With the first version of this notebook, one clip from the 14B model of Wan 2.2 took [11 minutes 40 seconds](https://github.com/kayas881/WanGP-Kaggle/blob/72a20785b3c542d98a966c8242b6a6ba4542ffb3/images/wan.jpeg) at 832×480 and 4 steps. Kandinsky 6 Lite (3B) and Wan 2.2 5B are much smaller models.
 
-### Model Features
-- **Text2Video**: Generate videos from text prompts
-- **Image2Video**: Animate static images
-- **Text+Image2Video**: Combine text and image inputs
-- **Lucy Edit**: Video editing capabilities
-- **Vace**: Video acceleration
+WanGP uses only one of the two T4s.
 
-## 📦 What's Included
+## Kaggle's limits
 
-This notebook provides:
-- ✅ Full WanGP installation with all dependencies
-- ✅ Optimized for Tesla T4 GPU (SageAttention v1.0.6)
-- ✅ Memory management system (mmgp) for large models
-- ✅ Lightning LoRAs pre-configured for 4-step generation
-- ✅ Automatic Gradio public URL
-- ✅ Storage optimization using `/tmp`
+- **GPU hours:** [30 a week](https://www.kaggle.com/docs/efficient-gpu-usage), sometimes more, and [up to 12 at a time](https://www.kaggle.com/docs/notebooks). An open session uses them up even when nothing is being made, so stop it when you're done.
+- **Memory:** 15 GB on each GPU and 29 GB of RAM.
+- **Disk:** results can take up 20 GB. The models go to a temporary disk with more room, which is emptied after every session, so the next session downloads them again.
+- **Rules:** Kaggle's [acceptable use policy](https://www.kaggle.com/aup) counts activity unrelated to data science and machine learning as abuse of its resources. It doesn't say whether a web page behind a link is fine. `JOBS` works without one.
 
-## 💾 Storage & Memory
+## If something goes wrong
 
-### Storage Management
-- The notebook automatically symlinks the `ckpts` folder to `/kaggle/tmp/`
-- This provides access to ~73GB of temp storage
-- Models are downloaded automatically when selected
-- Generated videos are saved to the `outputs` folder
+- **Black or noisy results, or errors about Triton or Sage:** tick *Advanced Mode*, open *Configs*, and set *Override Attention Mode* to *sdpa*. It's slower, but needs neither of them.
+- **The session restarts, or WanGP stops with code -9:** the 29 GB of RAM ran out. Choose a smaller model. For MiniMax H3 there are also smaller versions of the part that reads the prompt, under *Text Encoder* in *Configs*. The notebook already picks a 15 GB one instead of the usual 27 GB.
+- **The link stopped working:** stop the last cell and run it again for a new one. Your files stay.
+- **A model asks you to accept its licence:** accept it on the model's Hugging Face page, make an access token there, and save it in Kaggle under *Add-ons > Secrets* with the name `HF_TOKEN`.
 
-### Memory Optimization
-WanGP includes **mmgp** (Memory Management for GPU Poor):
-- Automatic model offloading when VRAM is low
-- Partial model pinning to RAM
-- Async loading for faster inference
-- Works seamlessly on T4's 15GB VRAM
+## Credits
 
-## ⚙️ Configuration
+[WanGP](https://github.com/deepbeepmeep/WanGP) is made by DeepBeepMeep and has [its own licence](https://github.com/deepbeepmeep/WanGP/blob/main/LICENSE.txt): it's free to use, but may not be sold or offered as a paid service. The models have their own licences too. The notebook in this repo is under the [MIT licence](LICENSE).
 
-### Profile Settings
-The notebook uses `--profile 4` which is optimized for:
-- Tesla T4 / RTX 20XX series GPUs
-- 15GB VRAM
-- Balanced speed/quality
-
-### Attention Mode
-Uses `--attention sage` (SageAttention):
-- Optimized for T4 architecture
-- Faster than standard attention
-- Maintains quality
-
-### Lightning LoRAs
-Pre-configured with 4-step lightning LoRAs:
-- Significantly faster generation
-- Minimal quality loss
-- Automatically loaded for supported models
-
-## 🔧 Troubleshooting
-
-### Import Errors After Installation
-**Solution**: Restart the kernel (see "Important: Kernel Restart Required" section above)
-
-### "Out of VRAM" Errors
-- T4 has 15GB VRAM - some models may require offloading
-- mmgp handles this automatically
-- Generation will be slower but will complete
-
-### Gradio Link Expired
-- Gradio free tier provides temporary links (expire in ~1 week)
-- Restart the final cell to get a new URL
-
-### Models Not Loading
-- Models download automatically on first use
-- Check your internet connection
-- Ensure enough storage space in `/tmp`
-
-### Plugin Errors
-Some optional plugins may show errors (like `wan2gp-video-mask-creator`):
-- These are non-critical and won't affect core functionality
-- Main video generation features work normally
-
-## 📝 Generation Tips
-
-### Text Prompts
-- Be specific and detailed
-- Include style, lighting, camera movement
-- Example: *"Cinematic close-up shot of a sunset over ocean, warm golden hour lighting, slow camera pan right"*
-
-### Settings
-- **Steps**: 4 (with Lightning LoRA) or 20-50 (standard)
-- **Resolution**: 480p recommended for T4, 720p+ may be slower
-- **Seed**: Use same seed for consistent results
-
-### Performance
-- First generation takes longer (model loading)
-- Subsequent generations are faster (model cached)
-- Expect ~9-15 minutes per video on T4
-
-## 📤 Downloading Results
-
-Generated videos are saved in the `outputs` folder:
-1. Click the generated video in the WanGP interface
-2. Use the download button in the video player
-3. Or access files directly from Kaggle's file browser
-
-## 🆘 Need Help?
-
-1. Check the WanGP console output for detailed logs
-2. Verify kernel was restarted after installation
-3. Ensure GPU and Internet are enabled in Kaggle settings
-4. Try a different model if one fails to load
-
-## ⏱️ Session Limits
-
-- Kaggle sessions last up to 9 hours
-- The Gradio link expires in 1 week
-- Download your videos before the session ends
-- You can restart the notebook anytime for a new session
-
----
-
-**Note**: This notebook uses the WanGP project by DeepBeepMeep, which provides an optimized interface for running multiple video generation models with efficient memory management.
+The first version, from December 2025 for WanGP 9.91, is [in the history](https://github.com/kayas881/WanGP-Kaggle/tree/72a20785b3c542d98a966c8242b6a6ba4542ffb3). This one was written and tested with Claude.
