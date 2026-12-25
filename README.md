@@ -20,6 +20,12 @@ https://github.com/user-attachments/assets/46d39d81-00dd-4fa5-8b18-5ad3dd5ab22b
 
 Results are saved in `/kaggle/working/outputs`. Download them before you stop the session, because Kaggle then empties its disk. To keep them for the next session instead, set *Persistence* to *Files only* in the same panel.
 
+## What you can choose from
+
+**WanGP 24.01 has 39 entries in its menu, with 197 models behind them:** 91 for video, 48 for pictures, 26 for music, speech and transcription, 28 for 3D and 4 for worlds. Many come in several versions, 341 in all.
+
+Not all of them fit on a free T4. The next section lists some that suit it.
+
 ## Models that suit a T4
 
 `START_MODEL` in the first cell decides what WanGP opens with. The menus at the top of its page switch to any other model.
