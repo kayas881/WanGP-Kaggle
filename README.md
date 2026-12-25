@@ -6,7 +6,7 @@ This notebook runs [WanGP](https://github.com/deepbeepmeep/WanGP) on Kaggle's fr
 
 https://github.com/user-attachments/assets/46d39d81-00dd-4fa5-8b18-5ad3dd5ab22b
 
-*WanGP's page at work on Kaggle's T4: write a prompt, press Generate, watch the result. The 10 minutes of waiting, which include the model download, are sped up. The finished video plays with its sound.*
+*WanGP's page at work on Kaggle's T4: write a prompt, press Generate, watch the result. The 10 minutes of waiting, which include the model download, are sped up. GitHub starts videos muted, so switch the sound on to hear the result.*
 
 > [!NOTE]
 > Rewritten on 25 December 2026 for WanGP 24.01, and run on Kaggle's T4 the same day, both with the page and with `JOBS`: [results and times](#how-long-it-takes). The recording was made inside the Kaggle session, so **the public link hasn't been tried yet**, and neither have models other than Kandinsky 6 Lite and Z-Image Turbo. If something doesn't work, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell.
@@ -65,7 +65,7 @@ Measured on Kaggle on 25 December 2026:
 
 https://github.com/user-attachments/assets/396b9f46-f13d-4c51-84db-666b66579bd1
 
-*The 5-second video from the table, with its sound.*
+*The 5-second video from the table. It has sound too.*
 
 The 5-second video used only about 3 GB of the T4's memory, so there's room for longer or larger ones. Time is the limit: its steps took three times as long as those of the 2-second video.
 
