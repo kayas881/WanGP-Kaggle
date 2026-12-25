@@ -18,11 +18,19 @@ https://github.com/user-attachments/assets/46d39d81-00dd-4fa5-8b18-5ad3dd5ab22b
 3. Choose **Run All**. When the installation is done, a link and a password appear under the last cell.
 4. Open the link, write a prompt and press **Generate**. The first use of a model downloads it, so the first result takes longest.
 
+| Sign in with the password | WanGP opens |
+|---|---|
+| ![WanGP's sign-in page](images/wangp-sign-in.webp) | ![WanGP's page in the browser](images/wangp-page.webp) |
+
 Results are saved in `/kaggle/working/outputs`. Download them before you stop the session, because Kaggle then empties its disk. To keep them for the next session instead, set *Persistence* to *Files only* in the same panel.
 
 ## What you can choose from
 
 **WanGP 24.01 has 39 entries in its menu, with 197 models behind them:** 91 for video, 48 for pictures, 26 for music, speech and transcription, 28 for 3D and 4 for worlds. Many come in several versions, 341 in all.
+
+https://github.com/user-attachments/assets/d4d01f39-de94-4e84-9687-0c718c55975d
+
+*The whole menu, opened through the public link.*
 
 Not all of them fit on a free T4. The next section lists some that suit it.
 
