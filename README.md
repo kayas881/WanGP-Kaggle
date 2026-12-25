@@ -4,10 +4,12 @@
 
 This notebook runs [WanGP](https://github.com/deepbeepmeep/WanGP) on Kaggle's free T4 GPU. WanGP is a web page for making videos, pictures, speech and music with open models, built for graphics cards with little memory. The notebook installs it with settings that suit the T4 and gives you a link with a password.
 
-![WanGP 24.01, the way the notebook opens it](images/wangp.webp)
+https://github.com/user-attachments/assets/46d39d81-00dd-4fa5-8b18-5ad3dd5ab22b
+
+*WanGP's page at work on Kaggle's T4: write a prompt, press Generate, watch the result. The 10 minutes of waiting, which include the model download, are sped up. The finished video plays with its sound.*
 
 > [!NOTE]
-> Rewritten on 25 December 2026 for WanGP 24.01, and run on Kaggle's T4 the same day. Using the `JOBS` setting, it made a picture (Z-Image Turbo) and two videos with sound (Kandinsky 6 Lite): [results and times](#how-long-it-takes). **The public link and the other models haven't been tried on Kaggle yet.** If something doesn't work, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell.
+> Rewritten on 25 December 2026 for WanGP 24.01, and run on Kaggle's T4 the same day, both with the page and with `JOBS`: [results and times](#how-long-it-takes). The recording was made inside the Kaggle session, so **the public link hasn't been tried yet**, and neither have models other than Kandinsky 6 Lite and Z-Image Turbo. If something doesn't work, please [open an issue](https://github.com/kayas881/WanGP-Kaggle/issues/new) with the messages from the last cell.
 
 ## Start
 
@@ -59,11 +61,11 @@ Measured on Kaggle on 25 December 2026:
 | Installing WanGP | 1 min 49 s |
 | `z_image`: a 1024×1024 picture | 2 min, including the 11 GB download |
 | `k6_lite_distill`: a 2-second video, 832×480 | 5 min, including the 17 GB download |
-| `k6_lite_distill`: a 5-second video, 832×480 | 8 min, with the model already downloaded |
+| `k6_lite_distill`: a 5-second video, 832×480 | 10 min the first time, when the model is downloaded, then 8 min |
 
-![A red panda reading a newspaper in a cafe, and four frames of a street musician playing the violin](images/kaggle-results.webp)
+https://github.com/user-attachments/assets/396b9f46-f13d-4c51-84db-666b66579bd1
 
-*The picture, and four moments from the 5-second video.*
+*The 5-second video from the table, with its sound.*
 
 The 5-second video used only about 3 GB of the T4's memory, so there's room for longer or larger ones. Time is the limit: its steps took three times as long as those of the 2-second video.
 
